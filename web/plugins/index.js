@@ -1,0 +1,22 @@
+import core from './core/index.js';
+import themes from './themes/index.js';
+import scheduler from './scheduler/index.js';
+import reactions from './reactions/index.js';
+import replies from './replies/index.js';
+import mentions from './mentions/index.js';
+import messageActions from './message-actions/index.js';
+import emoji from './emoji/index.js';
+import media from './media/index.js';
+import linkPreviews from './link-previews/index.js';
+import uploads from './uploads/index.js';
+import polls from './polls/index.js';
+import events from './events/index.js';
+import gallery from './gallery/index.js';
+import groupAdmin from './group-admin/index.js';
+import groups from './groups/index.js';
+import contacts from './contacts/index.js';
+import blocks from './blocks/index.js';
+import profile from './profile/index.js';
+import bots from './bots/index.js';
+
+export default [core, themes, scheduler, reactions, replies, mentions, messageActions, emoji, media, linkPreviews, uploads, polls, events, gallery, groupAdmin, groups, contacts, blocks, profile, bots];

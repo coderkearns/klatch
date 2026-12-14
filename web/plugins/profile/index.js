@@ -1,0 +1,12 @@
+import { definePlugin } from '../../app/plugins.js';
+import { html, useEffect, useState } from '../../app/ui/h.js';
+
+function ProfileSettings({ ctx }) {
+  const me = ctx.state.session.value?.me || {};
+  const [name, setName] = useState(me.name || ''), [email, setEmail] = useState(me.email || ''), [zip, setZip] = useState(me.zip || me.zip_code || ''), [image, setImage] = useState(me.image_url || ''), [busy, setBusy] = useState(false), [message, setMessage] = useState('');
+  useEffect(() => { setName(me.name || ''); setEmail(me.email || ''); setZip(me.zip || me.zip_code || ''); setImage(me.image_url || ''); }, [me.id]);
+  const save = async event => { event.preventDefault(); setBusy(true); setMessage(''); try { const result = await ctx.api.updateMe({ name: name.trim(), email: email.trim(), zip }); const updated = result?.user ?? result?.response?.user ?? result; ctx.state.session.value = { ...ctx.state.session.value, me: { ...me, ...updated, name: name.trim(), email: email.trim(), zip } }; setMessage('Profile updated.'); } catch (e) { setMessage(e.message); } finally { setBusy(false); } };
+  const upload = async event => { const input = event.currentTarget; const file = input.files?.[0]; if (!file) return; setBusy(true); setMessage(''); try { const url = await ctx.api.uploadImage(file); await ctx.api.updateMe({ avatar_url: url }); setImage(url); ctx.state.session.value = { ...ctx.state.session.value, me: { ...me, image_url: url } }; setMessage('Avatar updated.'); } catch (e) { setMessage(e.message); } finally { setBusy(false); input.value = ''; } };
+  return html`<form class="plugin-panel profile-settings" onSubmit=${save}><h2>Profile</h2><div class="plugin-row"><img class="avatar" src=${image || ''} alt=""/><label>Avatar<input type="file" accept="image/*" onChange=${upload}/></label></div><label>Name<input value=${name} onInput=${e => setName(e.currentTarget.value)} required/></label><label>Email<input type="email" value=${email} onInput=${e => setEmail(e.currentTarget.value)}/></label><label>ZIP code<input value=${zip} onInput=${e => setZip(e.currentTarget.value)}/></label><button class="button primary" disabled=${busy}>Save profile</button>${message && html`<p class=${message.endsWith('.') ? '' : 'form-error'} role="status">${message}</p>`}</form>`;
+}
+export default definePlugin({ id: 'profile', name: 'Profile', setup(ctx) { return ctx.ui.settingsPanel({ id: 'profile', title: 'Profile', order: 70, Component: () => html`<${ProfileSettings} ctx=${ctx}/>` }); } });

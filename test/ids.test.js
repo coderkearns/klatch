@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compareIds,maxId,dmConversationId,dmChannel,conversationKey,parseConversationKey} from '../web/lib/ids.js';
+test('IDs retain string precision and order numerically',()=>{assert.equal(compareIds('9','10'),-1);assert.equal(maxId(['9','10','2']),'10');assert.equal(dmConversationId('9','10'),'9+10');assert.equal(dmChannel('10','9'),'/direct_message/9_10');assert.equal(conversationKey('group','42'),'group:42');assert.deepEqual(parseConversationKey('dm:42'),{kind:'dm',id:'42'});});
