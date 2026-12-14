@@ -1,0 +1,14 @@
+{
+  "name": "klatch",
+  "title": "Klatch",
+  "size": "1180x780",
+  "id": "io.github.coderkearns.klatch",
+  "version": "0.1.0",
+  "minTinyjsVersion": "0.82.0",
+  "icon": "icon.png",
+  "backend": "src/backend/main.ts",
+  "frontend": { "dir": "web" },
+  "pageOrigin": "app",
+  "windowPlacement": true,
+  "popups": "external"
+}
